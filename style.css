@@ -22,8 +22,18 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Cairo", "Poppins", Arial, sans-serif;
   line-height: 1.7;
+}
+
+[lang="en"] body {
+  font-family: "Poppins", "Cairo", Arial, sans-serif;
+}
+
+.logo,
+.hero small,
+footer {
+  font-family: "Poppins", "Cairo", Arial, sans-serif;
 }
 
 a {
@@ -53,16 +63,17 @@ button {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 16px 5%;
-  background: rgba(11, 11, 20, 0.92);
+  padding: 14px 5%;
+  background: rgba(11, 11, 20, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
 .logo {
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -1px;
+  line-height: 1.2;
 }
 
 .logo span,
@@ -79,7 +90,7 @@ button {
 
 .header nav a {
   color: var(--muted);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .header nav a:hover {
@@ -88,12 +99,12 @@ button {
 
 #languageToggle {
   min-width: 48px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
   color: var(--text);
-  font-weight: bold;
+  font-weight: 800;
 }
 
 /* Hero */
@@ -107,14 +118,15 @@ button {
 
 .hero small {
   color: var(--accent-2);
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 3px;
 }
 
 .hero h1 {
   margin: 18px 0;
   font-size: clamp(38px, 7vw, 68px);
-  line-height: 1.25;
+  font-weight: 900;
+  line-height: 1.35;
 }
 
 .hero p,
@@ -130,11 +142,11 @@ button {
 
 .primary {
   display: inline-block;
-  padding: 14px 30px;
+  padding: 13px 30px;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: white;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 /* Sections */
@@ -154,7 +166,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .section-title h2,
@@ -162,6 +174,7 @@ button {
 .request h2,
 .about h2 {
   font-size: clamp(28px, 5vw, 42px);
+  font-weight: 900;
 }
 
 .section-title strong {
@@ -169,32 +182,32 @@ button {
   font-size: 28px;
 }
 
-.search-tools {
-  padding: 24px;
-  margin-bottom: 36px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-}
+/* Sticky Search */
 
 .search {
-  position: relative;
-  margin-bottom: 12px;
+  position: sticky;
+  top: 78px;
+  z-index: 90;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  background: rgba(11, 11, 20, 0.94);
+  backdrop-filter: blur(12px);
 }
 
 .search input {
   width: 100%;
-  padding: 17px 52px 17px 20px;
+  padding: 16px 52px 16px 20px;
   border: 1px solid var(--border);
   border-radius: 16px;
   outline: none;
-  background: var(--bg);
+  background: var(--card);
   color: var(--text);
   font-size: 17px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 [dir="ltr"] .search input {
-  padding: 17px 20px 17px 52px;
+  padding: 16px 20px 16px 52px;
 }
 
 .search input:focus {
@@ -213,10 +226,20 @@ button {
   background: var(--card-2);
   color: var(--text);
   font-size: 22px;
+  line-height: 1;
+}
+
+.search-tools {
+  padding: 24px;
+  margin-bottom: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
 }
 
 .search-tools h3 {
   margin: 24px 0 12px;
+  font-weight: 800;
 }
 
 .filters {
@@ -226,12 +249,12 @@ button {
 }
 
 .filters button {
-  padding: 9px 17px;
+  padding: 8px 17px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--bg);
   color: var(--muted);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .filters button:hover,
@@ -249,18 +272,14 @@ button {
   font-size: 13px;
 }
 
-.results {
-  margin-top: 10px;
-}
-
 #resultsNumber {
   min-width: 42px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--card-2);
   color: var(--accent-2);
   text-align: center;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 /* Cards */
@@ -303,12 +322,12 @@ button {
 .new-badge {
   position: absolute;
   top: 12px;
-  padding: 4px 12px;
+  padding: 3px 12px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.65);
   color: white;
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .preview-label {
@@ -327,30 +346,31 @@ button {
 .prompt-card-style {
   color: var(--accent-2);
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .prompt-card-info h3 {
   margin: 6px 0 10px;
   font-size: 21px;
+  font-weight: 800;
   line-height: 1.5;
 }
 
 .prompt-card-open {
   color: var(--muted);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .card-copy {
   position: absolute;
   bottom: 18px;
   inset-inline-start: 20px;
-  padding: 9px 18px;
+  padding: 8px 18px;
   border: 0;
   border-radius: 999px;
   background: var(--accent);
   color: white;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .favorite {
@@ -385,12 +405,12 @@ button {
 
 .empty button {
   margin-top: 18px;
-  padding: 11px 22px;
+  padding: 10px 22px;
   border: 0;
   border-radius: 999px;
   background: var(--accent);
   color: white;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 /* Request and About */
@@ -410,12 +430,12 @@ button {
 
 #backButton {
   margin-bottom: 28px;
-  padding: 10px 20px;
+  padding: 9px 20px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
   color: var(--text);
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .detail-layout {
@@ -435,11 +455,13 @@ button {
 .detail-info h1 {
   margin: 14px 0;
   font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.4;
+  font-weight: 900;
+  line-height: 1.45;
 }
 
 .detail-info h3 {
   margin: 28px 0 12px;
+  font-weight: 800;
 }
 
 .detail-info p {
@@ -453,6 +475,7 @@ button {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
+  font-family: "Poppins", Arial, sans-serif;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -466,12 +489,12 @@ button {
 }
 
 .detail-actions button:not(.favorite) {
-  padding: 12px 22px;
+  padding: 11px 22px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
   color: var(--text);
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .detail-actions .main-copy {
@@ -489,12 +512,12 @@ button {
 
 .tag {
   display: inline-block;
-  padding: 5px 14px;
+  padding: 4px 14px;
   border-radius: 999px;
   background: var(--card-2);
   color: var(--accent-2);
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .similar {
@@ -504,6 +527,7 @@ button {
 .similar h2 {
   margin-bottom: 24px;
   font-size: 34px;
+  font-weight: 900;
 }
 
 footer {
@@ -518,7 +542,8 @@ footer {
 @media (max-width: 760px) {
   .header {
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+    padding: 12px 5%;
   }
 
   .header nav {
@@ -532,6 +557,10 @@ footer {
 
   #languageToggle {
     margin-inline-start: auto;
+  }
+
+  .search {
+    top: 118px;
   }
 
   .hero {
