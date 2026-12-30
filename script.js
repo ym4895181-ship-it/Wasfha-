@@ -18,6 +18,8 @@ const dict = {
     wallpaper: "خلفية", business: "العمل والعلامات التجارية", general: "عام",
     favorites: "المفضلة", results: "نتائج البحث", details: "عرض الوصف",
     promptText: "الوصف الجاهز", tips: "نصائح للحصول على نتيجة مشابهة",
+    customize: "خصّص الوصف على ذوقك",
+    customizeHint: "غيّر الاختيارات وسيتعدل الوصف تلقائيًا قبل نسخه.",
     similar: "أوصاف مشابهة", noSimilar: "لا توجد أوصاف مشابهة متاحة حاليًا.",
     noResults: "لم نعثر على وصف مناسب.",
     noFavorites: "لم تضف أي أوصاف إلى المفضلة بعد.",
@@ -46,6 +48,8 @@ const dict = {
     wallpaper: "Wallpaper", business: "Business & Brand", general: "General",
     favorites: "Favorites", results: "Search Results", details: "View Prompt",
     promptText: "Ready-Made Prompt", tips: "Tips to get a similar result",
+    customize: "Customize It Your Way",
+    customizeHint: "Change the options and the prompt updates automatically before you copy it.",
     similar: "Similar Prompts", noSimilar: "No similar prompts are available yet.",
     noResults: "No matching prompts found.",
     noFavorites: "You have not added any favorites yet.",
@@ -67,96 +71,205 @@ const prompts = [
     uses: ["profile", "social", "wallpaper"], similar: ["character-robot"],
     image: "images/anime-rain.jpg",
     name: { ar: "فتاة أنمي تحت المطر", en: "Anime Girl in the Rain" },
-    prompt: "Anime girl standing in the rain at night, holding a transparent umbrella, wet city street with neon reflections, sad and calm expression, cinematic lighting, detailed anime style, vibrant colors",
+    prompt: "Anime girl with {hair} hair standing in the rain at night, holding a transparent umbrella, {place}, {expression} expression, cinematic lighting, detailed anime style, vibrant colors",
+    variables: [
+      { key: "hair", label: { ar: "لون الشعر", en: "Hair color" }, options: [
+        { value: "long black", ar: "أسود طويل", en: "Long black" },
+        { value: "long blonde", ar: "أشقر طويل", en: "Long blonde" },
+        { value: "pink", ar: "وردي", en: "Pink" },
+        { value: "blue", ar: "أزرق", en: "Blue" },
+        { value: "short brown", ar: "بني قصير", en: "Short brown" }
+      ]},
+      { key: "expression", label: { ar: "التعبير", en: "Expression" }, options: [
+        { value: "sad and calm", ar: "حزينة وهادئة", en: "Sad and calm" },
+        { value: "happy smiling", ar: "سعيدة ومبتسمة", en: "Happy smiling" },
+        { value: "confident", ar: "واثقة", en: "Confident" },
+        { value: "shy blushing", ar: "خجولة", en: "Shy" }
+      ]},
+      { key: "place", label: { ar: "المكان", en: "Place" }, options: [
+        { value: "wet city street with neon reflections", ar: "شارع مدينة بأضواء النيون", en: "Neon city street" },
+        { value: "quiet train station", ar: "محطة قطار هادئة", en: "Train station" },
+        { value: "green park with trees", ar: "حديقة خضراء", en: "Green park" },
+        { value: "old Japanese street", ar: "شارع ياباني قديم", en: "Old Japanese street" }
+      ]}
+    ],
     description: {
-      ar: "فتاة أنمي تقف تحت المطر ليلًا في شارع مليء بأضواء النيون المنعكسة على الأرض المبللة.",
-      en: "An anime girl standing in the rain at night on a street full of neon lights reflecting on the wet ground."
+      ar: "فتاة أنمي تقف تحت المطر ليلًا، ويمكنك تغيير لون شعرها وتعبيرها والمكان من خانات التخصيص.",
+      en: "An anime girl standing in the rain at night. Change her hair, expression and place from the options."
     },
     tips: {
-      ar: "للحصول على أجواء أكثر إشراقًا، استبدل كلمة night بكلمة sunset. ولتقريب الوجه، أضف عبارة close-up portrait في بداية الوصف.",
-      en: "For a brighter mood, replace night with sunset. For a closer face, add close-up portrait at the start."
+      ar: "لتقريب الوجه، اختر مقاسًا طوليًا في موقع توليد الصور قبل لصق الوصف.",
+      en: "For a closer face, choose a vertical size in the image generator before pasting the prompt."
     },
-    searchTerms: ["anime girl rain", "فتاة انمي مطر", "انمي تحت المطر", "مطر", "نيون", "شارع بالليل", "حزينة", "umbrella", "مظلة", "neon city"]
+    searchTerms: ["anime girl rain", "فتاة انمي مطر", "انمي تحت المطر", "مطر", "نيون", "حزينة", "umbrella", "مظلة"]
   },
   {
     id: "future-city", style: "realistic", addedAt: "2026-12-30",
     uses: ["wallpaper", "social", "general"], similar: ["floating-island"],
     image: "images/future-city.jpg",
     name: { ar: "مدينة مستقبلية واقعية", en: "Realistic Futuristic City" },
-    prompt: "Photorealistic futuristic city at sunset, flying cars between glass skyscrapers, golden light, light fog, ultra detailed, cinematic wide shot",
+    prompt: "Photorealistic futuristic city {time}, {vehicle} between glass skyscrapers, {light}, ultra detailed, cinematic wide shot",
+    variables: [
+      { key: "time", label: { ar: "الوقت", en: "Time" }, options: [
+        { value: "at sunset", ar: "وقت الغروب", en: "Sunset" },
+        { value: "at night with neon lights", ar: "ليلًا بأضواء النيون", en: "Neon night" },
+        { value: "in the morning", ar: "في الصباح", en: "Morning" }
+      ]},
+      { key: "vehicle", label: { ar: "المركبات", en: "Vehicles" }, options: [
+        { value: "flying cars", ar: "سيارات طائرة", en: "Flying cars" },
+        { value: "small flying trains", ar: "قطارات طائرة صغيرة", en: "Flying trains" },
+        { value: "drones", ar: "طائرات مسيّرة", en: "Drones" }
+      ]},
+      { key: "light", label: { ar: "الإضاءة", en: "Lighting" }, options: [
+        { value: "golden light and light fog", ar: "إضاءة ذهبية وضباب خفيف", en: "Golden light and fog" },
+        { value: "blue and purple neon glow", ar: "توهج أزرق وبنفسجي", en: "Blue and purple glow" },
+        { value: "clear bright daylight", ar: "ضوء نهار صافٍ", en: "Bright daylight" }
+      ]}
+    ],
     description: {
-      ar: "مدينة من المستقبل وقت الغروب، تحلق فيها السيارات بين الأبراج الزجاجية تحت إضاءة ذهبية.",
-      en: "A futuristic city at sunset, flying cars between glass towers with golden light."
+      ar: "مدينة من المستقبل تحلق فيها المركبات بين الأبراج الزجاجية، ويمكنك تغيير الوقت والإضاءة.",
+      en: "A futuristic city with flying vehicles between glass towers. Change the time and lighting."
     },
     tips: {
       ar: "إذا أردتها خلفية للهاتف، اختر مقاسًا طوليًا في موقع توليد الصور قبل لصق الوصف.",
       en: "For a phone wallpaper, choose a vertical size in the image generator before pasting the prompt."
     },
-    searchTerms: ["futuristic city", "مدينة مستقبلية", "مستقبل", "سيارات طائرة", "ابراج", "غروب", "واقعي", "flying cars", "خيال علمي"]
+    searchTerms: ["futuristic city", "مدينة مستقبلية", "مستقبل", "سيارات طائرة", "ابراج", "غروب", "واقعي", "خيال علمي"]
   },
   {
     id: "thumbnail-shocked", style: "thumbnail", addedAt: "2026-12-30",
     uses: ["youtube", "social"], similar: ["anime-rain"],
     image: "images/thumbnail-shocked.jpg",
     name: { ar: "وجه مصدوم لصورة مصغرة", en: "Shocked Face Thumbnail" },
-    prompt: "Shocked young man with wide eyes and open mouth, hands on his head, bright yellow background, exaggerated expression, YouTube thumbnail style, high contrast, studio lighting",
+    prompt: "{person} with wide eyes and open mouth, hands on head, {background} background, {expression} expression, YouTube thumbnail style, high contrast, studio lighting",
+    variables: [
+      { key: "person", label: { ar: "الشخص", en: "Person" }, options: [
+        { value: "Shocked young man", ar: "شاب مصدوم", en: "Shocked young man" },
+        { value: "Shocked young woman", ar: "فتاة مصدومة", en: "Shocked young woman" },
+        { value: "Shocked cartoon boy", ar: "ولد كرتوني مصدوم", en: "Cartoon boy" }
+      ]},
+      { key: "background", label: { ar: "لون الخلفية", en: "Background color" }, options: [
+        { value: "bright yellow", ar: "أصفر زاهٍ", en: "Bright yellow" },
+        { value: "bright red", ar: "أحمر زاهٍ", en: "Bright red" },
+        { value: "bright blue", ar: "أزرق زاهٍ", en: "Bright blue" },
+        { value: "bright green", ar: "أخضر زاهٍ", en: "Bright green" }
+      ]},
+      { key: "expression", label: { ar: "التعبير", en: "Expression" }, options: [
+        { value: "exaggerated shocked", ar: "صدمة مبالغ فيها", en: "Exaggerated shock" },
+        { value: "amazed happy", ar: "اندهاش سعيد", en: "Amazed and happy" },
+        { value: "scared", ar: "خوف", en: "Scared" }
+      ]}
+    ],
     description: {
-      ar: "شاب مصدوم بعينين واسعتين يضع يديه على رأسه، على خلفية صفراء زاهية مثل الصور المصغرة في يوتيوب.",
-      en: "A shocked young man with wide eyes and hands on his head, on a bright yellow background like YouTube thumbnails."
+      ar: "وجه مصدوم على خلفية زاهية مثل الصور المصغرة في يوتيوب، ويمكنك تغيير الشخص ولون الخلفية.",
+      en: "A shocked face on a bright background like YouTube thumbnails. Change the person and background color."
     },
     tips: {
       ar: "اترك مساحة فارغة في أحد جانبي الصورة لوضع عنوان الفيديو، واختر مقاسًا عريضًا 16:9.",
       en: "Leave empty space on one side for your video title, and choose a wide 16:9 size."
     },
-    searchTerms: ["thumbnail", "صورة مصغرة", "ثامبنيل", "مصدوم", "وجه مصدوم", "يوتيوب", "خلفية صفراء", "shocked face"]
+    searchTerms: ["thumbnail", "صورة مصغرة", "ثامبنيل", "مصدوم", "وجه مصدوم", "يوتيوب", "shocked face"]
   },
   {
     id: "logo-fox", style: "logo", addedAt: "2026-12-30",
     uses: ["business", "profile", "social"], similar: ["character-robot"],
     image: "images/logo-fox.jpg",
-    name: { ar: "شعار ثعلب بسيط", en: "Minimal Fox Logo" },
-    prompt: "Minimal fox head logo, geometric shapes, orange and dark blue gradient, flat vector style, plain white background, clean and professional",
+    name: { ar: "شعار حيوان بسيط", en: "Minimal Animal Logo" },
+    prompt: "Minimal {animal} head logo, geometric shapes, {colors} gradient, flat vector style, plain white background, clean and professional, with the text \"{brand}\" below it",
+    variables: [
+      { key: "animal", label: { ar: "الحيوان", en: "Animal" }, options: [
+        { value: "fox", ar: "ثعلب", en: "Fox" },
+        { value: "lion", ar: "أسد", en: "Lion" },
+        { value: "wolf", ar: "ذئب", en: "Wolf" },
+        { value: "eagle", ar: "نسر", en: "Eagle" },
+        { value: "cat", ar: "قطة", en: "Cat" },
+        { value: "horse", ar: "حصان", en: "Horse" }
+      ]},
+      { key: "colors", label: { ar: "الألوان", en: "Colors" }, options: [
+        { value: "orange and dark blue", ar: "برتقالي وكحلي", en: "Orange and dark blue" },
+        { value: "black and gold", ar: "أسود وذهبي", en: "Black and gold" },
+        { value: "purple and blue", ar: "بنفسجي وأزرق", en: "Purple and blue" },
+        { value: "green and black", ar: "أخضر وأسود", en: "Green and black" },
+        { value: "red and black", ar: "أحمر وأسود", en: "Red and black" }
+      ]},
+      { key: "brand", type: "text", default: "Wasfha",
+        label: { ar: "اسم العلامة التجارية", en: "Brand name" } }
+    ],
     description: {
-      ar: "شعار على هيئة رأس ثعلب مرسوم بأشكال هندسية بسيطة وتدرج برتقالي وكحلي.",
-      en: "A fox head logo drawn with simple geometric shapes in an orange and dark blue gradient."
+      ar: "شعار على هيئة رأس حيوان بأشكال هندسية بسيطة. اختر الحيوان والألوان واكتب اسم علامتك التجارية.",
+      en: "An animal head logo in simple geometric shapes. Pick the animal, colors and write your brand name."
     },
     tips: {
-      ar: "عبارة plain white background مهمة لتتمكن من إزالة الخلفية لاحقًا بسهولة. غيّر اسم الحيوان وسيتغير الشعار بالكامل.",
-      en: "The plain white background makes it easy to remove later. Change the animal name to change the whole logo."
+      ar: "الخلفية البيضاء تسهل إزالتها لاحقًا. إذا لم ترد ظهور الاسم، احذفه من الخانة واتركها فارغة.",
+      en: "The white background is easy to remove later. Leave the name empty if you don't want text."
     },
-    searchTerms: ["logo", "شعار", "لوجو", "ثعلب", "fox", "علامة تجارية", "بسيط", "minimal", "هوية", "قناة"]
+    searchTerms: ["logo", "شعار", "لوجو", "ثعلب", "اسد", "ذئب", "fox", "علامة تجارية", "بسيط", "minimal", "هوية"]
   },
   {
     id: "character-robot", style: "character", addedAt: "2026-12-30",
     uses: ["profile", "social", "youtube"], similar: ["logo-fox", "anime-rain"],
     image: "images/character-robot.jpg",
-    name: { ar: "روبوت صغير لطيف", en: "Cute Little Robot" },
-    prompt: "Cute small robot character with big glowing eyes, waving hello, soft studio lighting, plain pastel background, 3D render, Pixar style",
+    name: { ar: "شخصية صغيرة لطيفة", en: "Cute Little Character" },
+    prompt: "Cute small {character} character with big eyes, {action}, soft studio lighting, plain {background} background, 3D render, Pixar style",
+    variables: [
+      { key: "character", label: { ar: "الشخصية", en: "Character" }, options: [
+        { value: "robot", ar: "روبوت", en: "Robot" },
+        { value: "cat", ar: "قطة", en: "Cat" },
+        { value: "astronaut", ar: "رائد فضاء", en: "Astronaut" },
+        { value: "dog", ar: "كلب", en: "Dog" },
+        { value: "panda", ar: "باندا", en: "Panda" }
+      ]},
+      { key: "action", label: { ar: "الحركة", en: "Action" }, options: [
+        { value: "waving hello", ar: "تلوّح بيدها", en: "Waving hello" },
+        { value: "holding a cup of coffee", ar: "تمسك كوب قهوة", en: "Holding coffee" },
+        { value: "playing a video game", ar: "تلعب لعبة فيديو", en: "Playing a game" },
+        { value: "wearing headphones and dancing", ar: "ترتدي سماعات وترقص", en: "Dancing with headphones" }
+      ]},
+      { key: "background", label: { ar: "لون الخلفية", en: "Background color" }, options: [
+        { value: "pastel pink", ar: "وردي فاتح", en: "Pastel pink" },
+        { value: "pastel blue", ar: "أزرق فاتح", en: "Pastel blue" },
+        { value: "pastel yellow", ar: "أصفر فاتح", en: "Pastel yellow" },
+        { value: "white", ar: "أبيض", en: "White" }
+      ]}
+    ],
     description: {
-      ar: "روبوت صغير لطيف بعينين مضيئتين يلوح بيده، مرسوم بأسلوب أفلام الرسوم المتحركة ثلاثية الأبعاد.",
-      en: "A cute little robot with glowing eyes waving hello, rendered in a 3D animation movie style."
+      ar: "شخصية صغيرة لطيفة مرسومة بأسلوب أفلام الرسوم المتحركة ثلاثية الأبعاد، ويمكنك تغييرها وحركتها.",
+      en: "A cute little character in a 3D animation style. Change the character and its action."
     },
     tips: {
-      ar: "استبدل كلمة robot بأي شخصية أخرى مثل cat أو astronaut وستحصل على الأسلوب اللطيف نفسه.",
-      en: "Replace robot with any other character like cat or astronaut to get the same cute style."
+      ar: "هذه الصور مناسبة جدًا للصور الشخصية وملصقات المحادثات.",
+      en: "These images work great as profile pictures and chat stickers."
     },
-    searchTerms: ["robot", "روبوت", "شخصية", "لطيف", "3d", "بيكسار", "pixar", "رسوم متحركة", "character"]
+    searchTerms: ["robot", "روبوت", "شخصية", "لطيف", "قطة", "باندا", "3d", "بيكسار", "pixar", "character"]
   },
   {
     id: "floating-island", style: "landscape", addedAt: "2026-12-30",
     uses: ["wallpaper", "social", "general"], similar: ["future-city"],
     image: "images/floating-island.jpg",
     name: { ar: "جزيرة عائمة في السماء", en: "Floating Island in the Sky" },
-    prompt: "Magical floating island in the sky with a waterfall falling into the clouds, small castle on top, sunset colors, dreamy fantasy landscape, ultra detailed",
+    prompt: "Magical floating island in the sky with a waterfall falling into the clouds, {building} on top, {time}, dreamy fantasy landscape, ultra detailed",
+    variables: [
+      { key: "building", label: { ar: "ما يوجد فوق الجزيرة", en: "On top of the island" }, options: [
+        { value: "small castle", ar: "قلعة صغيرة", en: "Small castle" },
+        { value: "cozy tree house", ar: "بيت على شجرة", en: "Tree house" },
+        { value: "one big glowing tree", ar: "شجرة كبيرة مضيئة", en: "Glowing tree" },
+        { value: "small village", ar: "قرية صغيرة", en: "Small village" }
+      ]},
+      { key: "time", label: { ar: "الوقت", en: "Time" }, options: [
+        { value: "sunset colors", ar: "ألوان الغروب", en: "Sunset" },
+        { value: "starry night sky", ar: "سماء ليلية مليئة بالنجوم", en: "Starry night" },
+        { value: "bright morning light", ar: "ضوء صباح مشرق", en: "Bright morning" }
+      ]}
+    ],
     description: {
-      ar: "جزيرة سحرية عائمة في السماء، ينساب منها شلال نحو السحاب وتعلوها قلعة صغيرة وقت الغروب.",
-      en: "A magical floating island in the sky, a waterfall falling into the clouds and a small castle on top at sunset."
+      ar: "جزيرة سحرية عائمة في السماء ينساب منها شلال نحو السحاب، ويمكنك تغيير ما يوجد فوقها ووقت المشهد.",
+      en: "A magical floating island with a waterfall into the clouds. Change what's on top and the time."
     },
     tips: {
-      ar: "للحصول على مشهد أكثر هدوءًا، استبدل القلعة بشجرة كبيرة. وللمشهد الليلي، استبدل sunset بعبارة starry night.",
-      en: "For a calmer scene, replace the castle with a big tree. For night, replace sunset with starry night."
+      ar: "للحصول على خلفية هاتف جميلة، اختر مقاسًا طوليًا قبل لصق الوصف.",
+      en: "For a nice phone wallpaper, choose a vertical size before pasting the prompt."
     },
-    searchTerms: ["floating island", "جزيرة عائمة", "جزيرة في السماء", "شلال", "قلعة", "سحاب", "خيالي", "fantasy", "طبيعة", "منظر"]
+    searchTerms: ["floating island", "جزيرة عائمة", "جزيرة في السماء", "شلال", "قلعة", "سحاب", "خيالي", "fantasy", "طبيعة"]
   }
 ];
 
@@ -164,16 +277,40 @@ const styles = ["all", "anime", "realistic", "thumbnail", "logo", "character", "
 const uses = ["profile", "youtube", "social", "wallpaper", "business", "general"];
 
 const synonyms = {
-  "صورة": ["رسم", "تصميم"], "فتاة": ["بنت", "girl"],
-  "شاب": ["رجل", "man", "boy"], "مدينة": ["شارع", "ابراج", "city"],
-  "ليل": ["ليلي", "night"], "مطر": ["ممطر", "rain"],
-  "شعار": ["لوجو", "logo"], "شخصية": ["character"],
-  "طبيعة": ["منظر", "landscape"], "واقعي": ["حقيقي", "realistic"],
-  "مصدوم": ["متفاجئ", "shocked"],
+  "فتاة": ["بنت", "girl"], "شاب": ["رجل", "man", "boy"],
+  "مدينة": ["شارع", "ابراج", "city"], "ليل": ["ليلي", "night"],
+  "مطر": ["ممطر", "rain"], "شعار": ["لوجو", "logo"],
+  "شخصية": ["character"], "طبيعة": ["منظر", "landscape"],
+  "واقعي": ["حقيقي", "realistic"], "مصدوم": ["متفاجئ", "shocked"],
   "anime": ["cartoon", "انمي"], "logo": ["brand", "شعار"],
   "city": ["street", "مدينة"], "rain": ["wet", "مطر"],
   "cute": ["لطيف"], "fantasy": ["magic", "خيالي", "سحري"]
 };
+
+/* CUSTOMIZATION */
+
+function defaultValues(item) {
+  const values = {};
+  (item.variables || []).forEach(variable => {
+    values[variable.key] = variable.type === "text"
+      ? (variable.default || "")
+      : variable.options[0].value;
+  });
+  return values;
+}
+
+function buildPrompt(item, values = defaultValues(item)) {
+  let result = item.prompt;
+  (item.variables || []).forEach(variable => {
+    const value = String(values[variable.key] ?? "").trim();
+    result = result.split("{" + variable.key + "}").join(value);
+  });
+  return result
+    .replace(/, with the text "" below it/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s+,/g, ",")
+    .trim();
+}
 
 /* HELPERS AND STATE */
 
@@ -255,9 +392,14 @@ function calculateScore(item) {
     });
   });
 
+  const variableText = (item.variables || []).flatMap(variable =>
+    variable.options
+      ? variable.options.flatMap(option => [option.ar, option.en, option.value])
+      : []);
+
   const text = normalizeText([
     Object.values(item.name), Object.values(item.description),
-    item.prompt, item.searchTerms, item.style, item.uses
+    buildPrompt(item), item.searchTerms, item.style, item.uses, variableText
   ].flat(Infinity).join(" "));
 
   const tokens = new Set(text.split(" "));
@@ -329,7 +471,7 @@ async function copyText(text, button, successKey) {
   notify(button, t(successKey));
 }
 
-function copyButton(item, className = "") {
+function copyButton(item, className = "", getText) {
   const button = document.createElement("button");
   button.className = className;
   button.textContent = t("copy");
@@ -337,7 +479,7 @@ function copyButton(item, className = "") {
   button.onclick = event => {
     event.preventDefault();
     event.stopPropagation();
-    copyText(item.prompt, button, "copied");
+    copyText(getText ? getText() : buildPrompt(item), button, "copied");
   };
   return button;
 }
@@ -512,6 +654,8 @@ function route(scroll = true) {
   }
 
   const item = current;
+  const values = defaultValues(item);
+
   const layout = document.createElement("div");
   layout.className = "detail-layout";
 
@@ -524,8 +668,15 @@ function route(scroll = true) {
       </span>
       <h1>${escapeHTML(item.name[lang])}</h1>
       <p>${escapeHTML(item.description[lang])}</p>
+
+      <div class="customize">
+        <h3>${escapeHTML(t("customize"))}</h3>
+        <p class="muted">${escapeHTML(t("customizeHint"))}</p>
+        <div class="customize-fields"></div>
+      </div>
+
       <h3>${escapeHTML(t("promptText"))}</h3>
-      <div class="prompt-box">${escapeHTML(item.prompt)}</div>
+      <div class="prompt-box"></div>
       <div class="detail-actions"></div>
       <h3>${escapeHTML(t("tips"))}</h3>
       <p>${escapeHTML(item.tips[lang])}</p>
@@ -537,8 +688,53 @@ function route(scroll = true) {
 
   box.append(layout);
 
+  const promptBox = layout.querySelector(".prompt-box");
+  const updatePrompt = () => {
+    promptBox.textContent = buildPrompt(item, values);
+  };
+  updatePrompt();
+
+  const fields = layout.querySelector(".customize-fields");
+
+  (item.variables || []).forEach(variable => {
+    const wrapper = document.createElement("label");
+    wrapper.className = "customize-field";
+
+    const label = document.createElement("span");
+    label.textContent = variable.label[lang];
+    wrapper.append(label);
+
+    if (variable.type === "text") {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = values[variable.key];
+      input.maxLength = 40;
+      input.oninput = () => {
+        values[variable.key] = input.value;
+        updatePrompt();
+      };
+      wrapper.append(input);
+    } else {
+      const select = document.createElement("select");
+      variable.options.forEach(option => {
+        const element = document.createElement("option");
+        element.value = option.value;
+        element.textContent = option[lang];
+        select.append(element);
+      });
+      select.value = values[variable.key];
+      select.onchange = () => {
+        values[variable.key] = select.value;
+        updatePrompt();
+      };
+      wrapper.append(select);
+    }
+
+    fields.append(wrapper);
+  });
+
   layout.querySelector(".detail-actions").append(
-    copyButton(item, "main-copy"),
+    copyButton(item, "main-copy", () => buildPrompt(item, values)),
     favoriteButton(item),
     actionButton("share", button => sharePrompt(item, button))
   );
