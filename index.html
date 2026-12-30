@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>PromptFinder</title>
+
+  <meta
+    name="description"
+    content="PromptFinder helps you find ready-made AI image prompts. Describe the image you want and copy its prompt."
+  >
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <header class="header">
+
+    <a href="#home" class="logo">
+      Prompt<span>Finder</span>
+    </a>
+
+    <nav>
+      <a href="#home" data-t="home">الرئيسية</a>
+      <a href="#library" data-t="library">مكتبة الأوصاف</a>
+      <a href="#about" data-t="about">عن الموقع</a>
+      <a href="#request" data-t="requestButton">اطلب وصف</a>
+    </nav>
+
+    <button
+      id="languageToggle"
+      type="button"
+      aria-label="Switch to English"
+    >
+      EN
+    </button>
+
+  </header>
+
+  <main id="homeView">
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+      <small>AI IMAGE PROMPTS LIBRARY</small>
+
+      <h1 data-t="hero">
+        اعمل الصورة اللي في دماغك <span>بوصف جاهز.</span>
+      </h1>
+
+      <p data-t="intro">
+        شفت صورة بالذكاء الاصطناعي وعايز تعمل زيها؟ خد الوصف بتاعها وانسخه على طول.
+      </p>
+
+      <a href="#library" class="primary" data-t="explore">
+        استكشف المكتبة
+      </a>
+
+    </section>
+
+    <!-- Prompts Library -->
+
+    <section class="library" id="library">
+
+      <div class="section-title">
+
+        <h2 data-t="library">مكتبة الأوصاف</h2>
+
+        <span>
+          <strong id="promptsCount">00</strong>
+          <span data-t="prompts">وصف</span>
+        </span>
+
+      </div>
+
+      <div class="search-tools">
+
+        <div class="search">
+
+          <input
+            id="promptSearch"
+            type="search"
+            data-ph="search"
+            placeholder="اوصف الصورة اللي عايز تعملها..."
+            autocomplete="off"
+          >
+
+          <button
+            id="clearSearch"
+            type="button"
+            aria-label="Clear search"
+            hidden
+          >
+            ×
+          </button>
+
+        </div>
+
+        <p class="muted" data-t="hint">
+          اكتب وصف الصورة اللي في دماغك، وهنطلعلك أقرب الأوصاف الجاهزة ليها.
+        </p>
+
+        <h3 data-t="styles">أنواع الصور</h3>
+
+        <div id="styleList" class="filters"></div>
+
+        <h3 data-t="uses">هتستخدمها في إيه؟</h3>
+
+        <div id="usageList" class="filters"></div>
+
+      </div>
+
+      <div class="results">
+
+        <h2 id="resultsTitle">الكل</h2>
+
+        <span id="resultsNumber">0</span>
+
+      </div>
+
+      <div id="promptsGrid" class="grid"></div>
+
+      <div id="emptyState" class="empty" hidden>
+
+        <h3 data-t="empty">
+          أوصاف جديدة جاية قريب!
+        </h3>
+
+      </div>
+
+      <div id="noResults" class="empty" hidden>
+
+        <h3 id="noResultsText">
+          ملقيناش وصف مناسب.
+        </h3>
+
+        <button
+          id="resetSearch"
+          type="button"
+          data-t="reset"
+        >
+          عرض كل الأوصاف
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Request a Prompt -->
+
+    <section class="request" id="request">
+
+      <h2 data-t="requestTitle">
+        مش لاقي الوصف اللي بتدور عليه؟
+      </h2>
+
+      <p class="muted" data-t="requestText">
+        اوصف الصورة اللي عايز تعملها، وهنحاول نضيف وصفها للمكتبة قريب.
+      </p>
+
+      <a
+        class="primary"
+        href="#request"
+        target="_blank"
+        rel="noopener"
+        data-t="requestButton"
+      >
+        اطلب وصف
+      </a>
+
+    </section>
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+      <h2>
+        About <span>PromptFinder</span>
+      </h2>
+
+      <p class="muted" data-t="aboutText">
+        مكتبة أوصاف جاهزة تساعدك تعمل صور بالذكاء الاصطناعي من غير ما تحتار تكتب إيه.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Independent Prompt Page -->
+
+  <main id="detailView" class="detail" hidden>
+
+    <button id="backButton" type="button" data-t="back">
+      ← العودة للمكتبة
+    </button>
+
+    <div id="detailContent"></div>
+
+  </main>
+
+  <footer>
+    © 2026 PromptFinder
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
