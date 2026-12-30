@@ -10,11 +10,11 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>PromptFinder</title>
+  <title>وصفها | Wasfha</title>
 
   <meta
     name="description"
-    content="PromptFinder helps you find ready-made AI image prompts. Describe the image you want and copy its prompt."
+    content="Wasfha helps you find ready-made AI image prompts. Describe the image you want and copy its prompt."
   >
 
   <link rel="stylesheet" href="style.css">
@@ -28,14 +28,14 @@
   <header class="header">
 
     <a href="#home" class="logo">
-      Prompt<span>Finder</span>
+      وصف<span>ها</span>
     </a>
 
     <nav>
       <a href="#home" data-t="home">الرئيسية</a>
       <a href="#library" data-t="library">مكتبة الأوصاف</a>
       <a href="#about" data-t="about">عن الموقع</a>
-      <a href="#request" data-t="requestButton">اطلب وصف</a>
+      <a href="#request" data-t="requestButton">اطلب وصفًا</a>
     </nav>
 
     <button
@@ -57,11 +57,11 @@
       <small>AI IMAGE PROMPTS LIBRARY</small>
 
       <h1 data-t="hero">
-        اعمل الصورة اللي في دماغك <span>بوصف جاهز.</span>
+        اصنع الصورة التي تتخيلها <span>بوصف جاهز.</span>
       </h1>
 
       <p data-t="intro">
-        شفت صورة بالذكاء الاصطناعي وعايز تعمل زيها؟ خد الوصف بتاعها وانسخه على طول.
+        هل رأيت صورة مصنوعة بالذكاء الاصطناعي وتريد صنع صورة مثلها؟ خذ وصفها وانسخه مباشرة.
       </p>
 
       <a href="#library" class="primary" data-t="explore">
@@ -93,7 +93,7 @@
             id="promptSearch"
             type="search"
             data-ph="search"
-            placeholder="اوصف الصورة اللي عايز تعملها..."
+            placeholder="صِف الصورة التي تريد صنعها..."
             autocomplete="off"
           >
 
@@ -109,14 +109,14 @@
         </div>
 
         <p class="muted" data-t="hint">
-          اكتب وصف الصورة اللي في دماغك، وهنطلعلك أقرب الأوصاف الجاهزة ليها.
+          اكتب وصف الصورة التي تتخيلها، وسنعرض لك أقرب الأوصاف الجاهزة لها.
         </p>
 
         <h3 data-t="styles">أنواع الصور</h3>
 
         <div id="styleList" class="filters"></div>
 
-        <h3 data-t="uses">هتستخدمها في إيه؟</h3>
+        <h3 data-t="uses">تصفح حسب الاستخدام</h3>
 
         <div id="usageList" class="filters"></div>
 
@@ -135,7 +135,7 @@
       <div id="emptyState" class="empty" hidden>
 
         <h3 data-t="empty">
-          أوصاف جديدة جاية قريب!
+          أوصاف جديدة قادمة قريبًا!
         </h3>
 
       </div>
@@ -143,7 +143,7 @@
       <div id="noResults" class="empty" hidden>
 
         <h3 id="noResultsText">
-          ملقيناش وصف مناسب.
+          لم نعثر على وصف مناسب.
         </h3>
 
         <button
@@ -151,7 +151,7 @@
           type="button"
           data-t="reset"
         >
-          عرض كل الأوصاف
+          عرض جميع الأوصاف
         </button>
 
       </div>
@@ -163,11 +163,11 @@
     <section class="request" id="request">
 
       <h2 data-t="requestTitle">
-        مش لاقي الوصف اللي بتدور عليه؟
+        لا تجد الوصف الذي تبحث عنه؟
       </h2>
 
       <p class="muted" data-t="requestText">
-        اوصف الصورة اللي عايز تعملها، وهنحاول نضيف وصفها للمكتبة قريب.
+        صِف الصورة التي تريد صنعها، وسنحاول إضافة وصفها إلى المكتبة قريبًا.
       </p>
 
       <a
@@ -177,7 +177,7 @@
         rel="noopener"
         data-t="requestButton"
       >
-        اطلب وصف
+        اطلب وصفًا
       </a>
 
     </section>
@@ -187,11 +187,11 @@
     <section class="about" id="about">
 
       <h2>
-        About <span>PromptFinder</span>
+        عن <span>وصفها</span>
       </h2>
 
       <p class="muted" data-t="aboutText">
-        مكتبة أوصاف جاهزة تساعدك تعمل صور بالذكاء الاصطناعي من غير ما تحتار تكتب إيه.
+        مكتبة أوصاف جاهزة تساعدك على صنع صور بالذكاء الاصطناعي دون أن تحتار فيما تكتبه.
       </p>
 
     </section>
@@ -203,7 +203,7 @@
   <main id="detailView" class="detail" hidden>
 
     <button id="backButton" type="button" data-t="back">
-      ← العودة للمكتبة
+      ← العودة إلى المكتبة
     </button>
 
     <div id="detailContent"></div>
@@ -211,7 +211,7 @@
   </main>
 
   <footer>
-    © 2026 PromptFinder
+    © 2026 Wasfha
   </footer>
 
   <script src="script.js"></script>
