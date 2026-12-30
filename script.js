@@ -18,8 +18,7 @@ const dict = {
     wallpaper: "خلفية", business: "العمل والعلامات التجارية", general: "عام",
     favorites: "المفضلة", results: "نتائج البحث", details: "عرض الوصف",
     promptText: "الوصف الجاهز", tips: "نصائح للحصول على نتيجة مشابهة",
-    customize: "خصّص الوصف على ذوقك",
-    customizeHint: "غيّر الاختيارات وسيتعدل الوصف تلقائيًا قبل نسخه.",
+    customizeHint: "اضغط على الكلمات الملونة داخل الوصف واكتب ما تريده بدلًا منها، بالعربية أو الإنجليزية.",
     similar: "أوصاف مشابهة", noSimilar: "لا توجد أوصاف مشابهة متاحة حاليًا.",
     noResults: "لم نعثر على وصف مناسب.",
     noFavorites: "لم تضف أي أوصاف إلى المفضلة بعد.",
@@ -48,8 +47,7 @@ const dict = {
     wallpaper: "Wallpaper", business: "Business & Brand", general: "General",
     favorites: "Favorites", results: "Search Results", details: "View Prompt",
     promptText: "Ready-Made Prompt", tips: "Tips to get a similar result",
-    customize: "Customize It Your Way",
-    customizeHint: "Change the options and the prompt updates automatically before you copy it.",
+    customizeHint: "Tap the colored words inside the prompt and write whatever you want instead.",
     similar: "Similar Prompts", noSimilar: "No similar prompts are available yet.",
     noResults: "No matching prompts found.",
     noFavorites: "You have not added any favorites yet.",
@@ -63,7 +61,45 @@ const dict = {
   }
 };
 
-/* PROMPT DATA */
+/* ARABIC TO ENGLISH WORDS FOR CUSTOM PARTS */
+
+const wordMap = {
+  "اسود": "black", "أسود": "black", "ابيض": "white", "أبيض": "white",
+  "احمر": "red", "أحمر": "red", "ازرق": "blue", "أزرق": "blue",
+  "اخضر": "green", "أخضر": "green", "اصفر": "yellow", "أصفر": "yellow",
+  "وردي": "pink", "بنفسجي": "purple", "برتقالي": "orange",
+  "بني": "brown", "اشقر": "blonde", "أشقر": "blonde",
+  "ذهبي": "gold", "فضي": "silver", "رمادي": "gray", "كحلي": "dark blue",
+  "طويل": "long", "قصير": "short", "زاهي": "bright", "فاتح": "light",
+  "غامق": "dark", "و": "and",
+  "ثعلب": "fox", "اسد": "lion", "أسد": "lion", "ذئب": "wolf",
+  "نسر": "eagle", "قطة": "cat", "قط": "cat", "حصان": "horse",
+  "كلب": "dog", "باندا": "panda", "ارنب": "rabbit", "أرنب": "rabbit",
+  "بومة": "owl", "نمر": "tiger", "دب": "bear", "غزال": "deer",
+  "روبوت": "robot", "رائد فضاء": "astronaut",
+  "سعيدة": "happy", "سعيد": "happy", "حزينة": "sad", "حزين": "sad",
+  "مبتسمة": "smiling", "واثقة": "confident", "خجولة": "shy",
+  "مصدوم": "shocked", "مصدومة": "shocked", "خائف": "scared",
+  "هادئة": "calm", "غاضبة": "angry", "مندهشة": "amazed",
+  "شاب": "young man", "فتاة": "young woman", "ولد": "boy", "بنت": "girl",
+  "شارع": "street", "مدينة": "city", "حديقة": "park", "محطة": "station",
+  "قلعة": "castle", "قرية": "village", "شجرة": "tree", "بيت": "house",
+  "غروب": "sunset", "ليل": "night", "صباح": "morning", "نجوم": "stars",
+  "قهوة": "coffee", "سماعات": "headphones", "لعبة": "game"
+};
+
+function translateCustom(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  if (!/[\u0600-\u06FF]/.test(clean)) return clean;
+
+  return clean.split(/\s+/).map(word =>
+    wordMap[word] || wordMap[word.replace(/^ال/, "")] || word
+  ).join(" ");
+}
+
+/* PROMPT DATA
+   Parts between { } are editable inside the prompt. */
 
 const prompts = [
   {
@@ -73,29 +109,17 @@ const prompts = [
     name: { ar: "فتاة أنمي تحت المطر", en: "Anime Girl in the Rain" },
     prompt: "Anime girl with {hair} hair standing in the rain at night, holding a transparent umbrella, {place}, {expression} expression, cinematic lighting, detailed anime style, vibrant colors",
     variables: [
-      { key: "hair", label: { ar: "لون الشعر", en: "Hair color" }, options: [
-        { value: "long black", ar: "أسود طويل", en: "Long black" },
-        { value: "long blonde", ar: "أشقر طويل", en: "Long blonde" },
-        { value: "pink", ar: "وردي", en: "Pink" },
-        { value: "blue", ar: "أزرق", en: "Blue" },
-        { value: "short brown", ar: "بني قصير", en: "Short brown" }
-      ]},
-      { key: "expression", label: { ar: "التعبير", en: "Expression" }, options: [
-        { value: "sad and calm", ar: "حزينة وهادئة", en: "Sad and calm" },
-        { value: "happy smiling", ar: "سعيدة ومبتسمة", en: "Happy smiling" },
-        { value: "confident", ar: "واثقة", en: "Confident" },
-        { value: "shy blushing", ar: "خجولة", en: "Shy" }
-      ]},
-      { key: "place", label: { ar: "المكان", en: "Place" }, options: [
-        { value: "wet city street with neon reflections", ar: "شارع مدينة بأضواء النيون", en: "Neon city street" },
-        { value: "quiet train station", ar: "محطة قطار هادئة", en: "Train station" },
-        { value: "green park with trees", ar: "حديقة خضراء", en: "Green park" },
-        { value: "old Japanese street", ar: "شارع ياباني قديم", en: "Old Japanese street" }
-      ]}
+      { key: "hair", label: { ar: "لون الشعر", en: "hair color" },
+        display: { ar: "أسود طويل", en: "long black" }, value: "long black" },
+      { key: "place", label: { ar: "المكان", en: "place" },
+        display: { ar: "شارع مدينة بأضواء النيون", en: "wet city street with neon reflections" },
+        value: "wet city street with neon reflections" },
+      { key: "expression", label: { ar: "التعبير", en: "expression" },
+        display: { ar: "حزينة وهادئة", en: "sad and calm" }, value: "sad and calm" }
     ],
     description: {
-      ar: "فتاة أنمي تقف تحت المطر ليلًا، ويمكنك تغيير لون شعرها وتعبيرها والمكان من خانات التخصيص.",
-      en: "An anime girl standing in the rain at night. Change her hair, expression and place from the options."
+      ar: "فتاة أنمي تقف تحت المطر ليلًا. اضغط على الكلمات الملونة داخل الوصف وغيّر لون الشعر والمكان والتعبير كما تريد.",
+      en: "An anime girl standing in the rain at night. Tap the colored words to change her hair, place and expression."
     },
     tips: {
       ar: "لتقريب الوجه، اختر مقاسًا طوليًا في موقع توليد الصور قبل لصق الوصف.",
@@ -110,25 +134,17 @@ const prompts = [
     name: { ar: "مدينة مستقبلية واقعية", en: "Realistic Futuristic City" },
     prompt: "Photorealistic futuristic city {time}, {vehicle} between glass skyscrapers, {light}, ultra detailed, cinematic wide shot",
     variables: [
-      { key: "time", label: { ar: "الوقت", en: "Time" }, options: [
-        { value: "at sunset", ar: "وقت الغروب", en: "Sunset" },
-        { value: "at night with neon lights", ar: "ليلًا بأضواء النيون", en: "Neon night" },
-        { value: "in the morning", ar: "في الصباح", en: "Morning" }
-      ]},
-      { key: "vehicle", label: { ar: "المركبات", en: "Vehicles" }, options: [
-        { value: "flying cars", ar: "سيارات طائرة", en: "Flying cars" },
-        { value: "small flying trains", ar: "قطارات طائرة صغيرة", en: "Flying trains" },
-        { value: "drones", ar: "طائرات مسيّرة", en: "Drones" }
-      ]},
-      { key: "light", label: { ar: "الإضاءة", en: "Lighting" }, options: [
-        { value: "golden light and light fog", ar: "إضاءة ذهبية وضباب خفيف", en: "Golden light and fog" },
-        { value: "blue and purple neon glow", ar: "توهج أزرق وبنفسجي", en: "Blue and purple glow" },
-        { value: "clear bright daylight", ar: "ضوء نهار صافٍ", en: "Bright daylight" }
-      ]}
+      { key: "time", label: { ar: "الوقت", en: "time" },
+        display: { ar: "وقت الغروب", en: "at sunset" }, value: "at sunset" },
+      { key: "vehicle", label: { ar: "المركبات", en: "vehicles" },
+        display: { ar: "سيارات طائرة", en: "flying cars" }, value: "flying cars" },
+      { key: "light", label: { ar: "الإضاءة", en: "lighting" },
+        display: { ar: "إضاءة ذهبية وضباب خفيف", en: "golden light and light fog" },
+        value: "golden light and light fog" }
     ],
     description: {
-      ar: "مدينة من المستقبل تحلق فيها المركبات بين الأبراج الزجاجية، ويمكنك تغيير الوقت والإضاءة.",
-      en: "A futuristic city with flying vehicles between glass towers. Change the time and lighting."
+      ar: "مدينة من المستقبل تحلق فيها المركبات بين الأبراج الزجاجية، ويمكنك تغيير الوقت والمركبات والإضاءة من داخل الوصف.",
+      en: "A futuristic city with flying vehicles between glass towers. Change the time, vehicles and lighting inside the prompt."
     },
     tips: {
       ar: "إذا أردتها خلفية للهاتف، اختر مقاسًا طوليًا في موقع توليد الصور قبل لصق الوصف.",
@@ -143,26 +159,16 @@ const prompts = [
     name: { ar: "وجه مصدوم لصورة مصغرة", en: "Shocked Face Thumbnail" },
     prompt: "{person} with wide eyes and open mouth, hands on head, {background} background, {expression} expression, YouTube thumbnail style, high contrast, studio lighting",
     variables: [
-      { key: "person", label: { ar: "الشخص", en: "Person" }, options: [
-        { value: "Shocked young man", ar: "شاب مصدوم", en: "Shocked young man" },
-        { value: "Shocked young woman", ar: "فتاة مصدومة", en: "Shocked young woman" },
-        { value: "Shocked cartoon boy", ar: "ولد كرتوني مصدوم", en: "Cartoon boy" }
-      ]},
-      { key: "background", label: { ar: "لون الخلفية", en: "Background color" }, options: [
-        { value: "bright yellow", ar: "أصفر زاهٍ", en: "Bright yellow" },
-        { value: "bright red", ar: "أحمر زاهٍ", en: "Bright red" },
-        { value: "bright blue", ar: "أزرق زاهٍ", en: "Bright blue" },
-        { value: "bright green", ar: "أخضر زاهٍ", en: "Bright green" }
-      ]},
-      { key: "expression", label: { ar: "التعبير", en: "Expression" }, options: [
-        { value: "exaggerated shocked", ar: "صدمة مبالغ فيها", en: "Exaggerated shock" },
-        { value: "amazed happy", ar: "اندهاش سعيد", en: "Amazed and happy" },
-        { value: "scared", ar: "خوف", en: "Scared" }
-      ]}
+      { key: "person", label: { ar: "الشخص", en: "person" },
+        display: { ar: "شاب مصدوم", en: "Shocked young man" }, value: "Shocked young man" },
+      { key: "background", label: { ar: "لون الخلفية", en: "background color" },
+        display: { ar: "أصفر زاهي", en: "bright yellow" }, value: "bright yellow" },
+      { key: "expression", label: { ar: "التعبير", en: "expression" },
+        display: { ar: "صدمة كبيرة", en: "exaggerated shocked" }, value: "exaggerated shocked" }
     ],
     description: {
-      ar: "وجه مصدوم على خلفية زاهية مثل الصور المصغرة في يوتيوب، ويمكنك تغيير الشخص ولون الخلفية.",
-      en: "A shocked face on a bright background like YouTube thumbnails. Change the person and background color."
+      ar: "وجه مصدوم على خلفية زاهية مثل الصور المصغرة في يوتيوب، ويمكنك تغيير الشخص ولون الخلفية والتعبير.",
+      en: "A shocked face on a bright background like YouTube thumbnails. Change the person, background and expression."
     },
     tips: {
       ar: "اترك مساحة فارغة في أحد جانبي الصورة لوضع عنوان الفيديو، واختر مقاسًا عريضًا 16:9.",
@@ -177,31 +183,21 @@ const prompts = [
     name: { ar: "شعار حيوان بسيط", en: "Minimal Animal Logo" },
     prompt: "Minimal {animal} head logo, geometric shapes, {colors} gradient, flat vector style, plain white background, clean and professional, with the text \"{brand}\" below it",
     variables: [
-      { key: "animal", label: { ar: "الحيوان", en: "Animal" }, options: [
-        { value: "fox", ar: "ثعلب", en: "Fox" },
-        { value: "lion", ar: "أسد", en: "Lion" },
-        { value: "wolf", ar: "ذئب", en: "Wolf" },
-        { value: "eagle", ar: "نسر", en: "Eagle" },
-        { value: "cat", ar: "قطة", en: "Cat" },
-        { value: "horse", ar: "حصان", en: "Horse" }
-      ]},
-      { key: "colors", label: { ar: "الألوان", en: "Colors" }, options: [
-        { value: "orange and dark blue", ar: "برتقالي وكحلي", en: "Orange and dark blue" },
-        { value: "black and gold", ar: "أسود وذهبي", en: "Black and gold" },
-        { value: "purple and blue", ar: "بنفسجي وأزرق", en: "Purple and blue" },
-        { value: "green and black", ar: "أخضر وأسود", en: "Green and black" },
-        { value: "red and black", ar: "أحمر وأسود", en: "Red and black" }
-      ]},
-      { key: "brand", type: "text", default: "Wasfha",
-        label: { ar: "اسم العلامة التجارية", en: "Brand name" } }
+      { key: "animal", label: { ar: "الحيوان", en: "animal" },
+        display: { ar: "ثعلب", en: "fox" }, value: "fox" },
+      { key: "colors", label: { ar: "الألوان", en: "colors" },
+        display: { ar: "برتقالي وكحلي", en: "orange and dark blue" },
+        value: "orange and dark blue" },
+      { key: "brand", label: { ar: "اسم العلامة", en: "brand name" },
+        display: { ar: "Wasfha", en: "Wasfha" }, value: "Wasfha", raw: true }
     ],
     description: {
-      ar: "شعار على هيئة رأس حيوان بأشكال هندسية بسيطة. اختر الحيوان والألوان واكتب اسم علامتك التجارية.",
-      en: "An animal head logo in simple geometric shapes. Pick the animal, colors and write your brand name."
+      ar: "شعار على هيئة رأس حيوان بأشكال هندسية بسيطة. غيّر الحيوان والألوان واكتب اسم علامتك التجارية داخل الوصف.",
+      en: "An animal head logo in simple geometric shapes. Change the animal, colors and brand name inside the prompt."
     },
     tips: {
-      ar: "الخلفية البيضاء تسهل إزالتها لاحقًا. إذا لم ترد ظهور الاسم، احذفه من الخانة واتركها فارغة.",
-      en: "The white background is easy to remove later. Leave the name empty if you don't want text."
+      ar: "الخلفية البيضاء تسهل إزالتها لاحقًا. إذا لم ترد ظهور الاسم، امسحه من داخل الوصف واترك مكانه فارغًا.",
+      en: "The white background is easy to remove later. Delete the name inside the prompt if you don't want text."
     },
     searchTerms: ["logo", "شعار", "لوجو", "ثعلب", "اسد", "ذئب", "fox", "علامة تجارية", "بسيط", "minimal", "هوية"]
   },
@@ -212,29 +208,16 @@ const prompts = [
     name: { ar: "شخصية صغيرة لطيفة", en: "Cute Little Character" },
     prompt: "Cute small {character} character with big eyes, {action}, soft studio lighting, plain {background} background, 3D render, Pixar style",
     variables: [
-      { key: "character", label: { ar: "الشخصية", en: "Character" }, options: [
-        { value: "robot", ar: "روبوت", en: "Robot" },
-        { value: "cat", ar: "قطة", en: "Cat" },
-        { value: "astronaut", ar: "رائد فضاء", en: "Astronaut" },
-        { value: "dog", ar: "كلب", en: "Dog" },
-        { value: "panda", ar: "باندا", en: "Panda" }
-      ]},
-      { key: "action", label: { ar: "الحركة", en: "Action" }, options: [
-        { value: "waving hello", ar: "تلوّح بيدها", en: "Waving hello" },
-        { value: "holding a cup of coffee", ar: "تمسك كوب قهوة", en: "Holding coffee" },
-        { value: "playing a video game", ar: "تلعب لعبة فيديو", en: "Playing a game" },
-        { value: "wearing headphones and dancing", ar: "ترتدي سماعات وترقص", en: "Dancing with headphones" }
-      ]},
-      { key: "background", label: { ar: "لون الخلفية", en: "Background color" }, options: [
-        { value: "pastel pink", ar: "وردي فاتح", en: "Pastel pink" },
-        { value: "pastel blue", ar: "أزرق فاتح", en: "Pastel blue" },
-        { value: "pastel yellow", ar: "أصفر فاتح", en: "Pastel yellow" },
-        { value: "white", ar: "أبيض", en: "White" }
-      ]}
+      { key: "character", label: { ar: "الشخصية", en: "character" },
+        display: { ar: "روبوت", en: "robot" }, value: "robot" },
+      { key: "action", label: { ar: "الحركة", en: "action" },
+        display: { ar: "يلوّح بيده", en: "waving hello" }, value: "waving hello" },
+      { key: "background", label: { ar: "لون الخلفية", en: "background color" },
+        display: { ar: "وردي فاتح", en: "pastel pink" }, value: "pastel pink" }
     ],
     description: {
-      ar: "شخصية صغيرة لطيفة مرسومة بأسلوب أفلام الرسوم المتحركة ثلاثية الأبعاد، ويمكنك تغييرها وحركتها.",
-      en: "A cute little character in a 3D animation style. Change the character and its action."
+      ar: "شخصية صغيرة لطيفة مرسومة بأسلوب أفلام الرسوم المتحركة ثلاثية الأبعاد، ويمكنك تغيير الشخصية وحركتها ولون الخلفية.",
+      en: "A cute little character in a 3D animation style. Change the character, action and background color."
     },
     tips: {
       ar: "هذه الصور مناسبة جدًا للصور الشخصية وملصقات المحادثات.",
@@ -249,17 +232,10 @@ const prompts = [
     name: { ar: "جزيرة عائمة في السماء", en: "Floating Island in the Sky" },
     prompt: "Magical floating island in the sky with a waterfall falling into the clouds, {building} on top, {time}, dreamy fantasy landscape, ultra detailed",
     variables: [
-      { key: "building", label: { ar: "ما يوجد فوق الجزيرة", en: "On top of the island" }, options: [
-        { value: "small castle", ar: "قلعة صغيرة", en: "Small castle" },
-        { value: "cozy tree house", ar: "بيت على شجرة", en: "Tree house" },
-        { value: "one big glowing tree", ar: "شجرة كبيرة مضيئة", en: "Glowing tree" },
-        { value: "small village", ar: "قرية صغيرة", en: "Small village" }
-      ]},
-      { key: "time", label: { ar: "الوقت", en: "Time" }, options: [
-        { value: "sunset colors", ar: "ألوان الغروب", en: "Sunset" },
-        { value: "starry night sky", ar: "سماء ليلية مليئة بالنجوم", en: "Starry night" },
-        { value: "bright morning light", ar: "ضوء صباح مشرق", en: "Bright morning" }
-      ]}
+      { key: "building", label: { ar: "ما فوق الجزيرة", en: "on top" },
+        display: { ar: "قلعة صغيرة", en: "small castle" }, value: "small castle" },
+      { key: "time", label: { ar: "الوقت", en: "time" },
+        display: { ar: "ألوان الغروب", en: "sunset colors" }, value: "sunset colors" }
     ],
     description: {
       ar: "جزيرة سحرية عائمة في السماء ينساب منها شلال نحو السحاب، ويمكنك تغيير ما يوجد فوقها ووقت المشهد.",
@@ -287,24 +263,32 @@ const synonyms = {
   "cute": ["لطيف"], "fantasy": ["magic", "خيالي", "سحري"]
 };
 
-/* CUSTOMIZATION */
+/* EDITABLE PARTS INSIDE THE PROMPT */
 
 function defaultValues(item) {
   const values = {};
   (item.variables || []).forEach(variable => {
-    values[variable.key] = variable.type === "text"
-      ? (variable.default || "")
-      : variable.options[0].value;
+    values[variable.key] = variable.display[lang];
   });
   return values;
 }
 
 function buildPrompt(item, values = defaultValues(item)) {
   let result = item.prompt;
+
   (item.variables || []).forEach(variable => {
-    const value = String(values[variable.key] ?? "").trim();
-    result = result.split("{" + variable.key + "}").join(value);
+    const typed = String(values[variable.key] ?? "").trim();
+    let finalValue;
+
+    if (!typed) finalValue = "";
+    else if (typed === variable.display.ar || typed === variable.display.en)
+      finalValue = variable.value;
+    else if (variable.raw) finalValue = typed;
+    else finalValue = translateCustom(typed);
+
+    result = result.split("{" + variable.key + "}").join(finalValue);
   });
+
   return result
     .replace(/, with the text "" below it/g, "")
     .replace(/\s+/g, " ")
@@ -392,10 +376,10 @@ function calculateScore(item) {
     });
   });
 
-  const variableText = (item.variables || []).flatMap(variable =>
-    variable.options
-      ? variable.options.flatMap(option => [option.ar, option.en, option.value])
-      : []);
+  const variableText = (item.variables || []).flatMap(variable => [
+    variable.label.ar, variable.label.en,
+    variable.display.ar, variable.display.en, variable.value
+  ]);
 
   const text = normalizeText([
     Object.values(item.name), Object.values(item.description),
@@ -668,14 +652,8 @@ function route(scroll = true) {
       </span>
       <h1>${escapeHTML(item.name[lang])}</h1>
       <p>${escapeHTML(item.description[lang])}</p>
-
-      <div class="customize">
-        <h3>${escapeHTML(t("customize"))}</h3>
-        <p class="muted">${escapeHTML(t("customizeHint"))}</p>
-        <div class="customize-fields"></div>
-      </div>
-
       <h3>${escapeHTML(t("promptText"))}</h3>
+      <p class="muted customize-hint">${escapeHTML(t("customizeHint"))}</p>
       <div class="prompt-box"></div>
       <div class="detail-actions"></div>
       <h3>${escapeHTML(t("tips"))}</h3>
@@ -688,49 +666,48 @@ function route(scroll = true) {
 
   box.append(layout);
 
+  /* Build the prompt with editable colored parts inside it */
+
   const promptBox = layout.querySelector(".prompt-box");
-  const updatePrompt = () => {
-    promptBox.textContent = buildPrompt(item, values);
-  };
-  updatePrompt();
+  const parts = item.prompt.split(/\{(\w+)\}/g);
 
-  const fields = layout.querySelector(".customize-fields");
-
-  (item.variables || []).forEach(variable => {
-    const wrapper = document.createElement("label");
-    wrapper.className = "customize-field";
-
-    const label = document.createElement("span");
-    label.textContent = variable.label[lang];
-    wrapper.append(label);
-
-    if (variable.type === "text") {
-      const input = document.createElement("input");
-      input.type = "text";
-      input.value = values[variable.key];
-      input.maxLength = 40;
-      input.oninput = () => {
-        values[variable.key] = input.value;
-        updatePrompt();
-      };
-      wrapper.append(input);
-    } else {
-      const select = document.createElement("select");
-      variable.options.forEach(option => {
-        const element = document.createElement("option");
-        element.value = option.value;
-        element.textContent = option[lang];
-        select.append(element);
-      });
-      select.value = values[variable.key];
-      select.onchange = () => {
-        values[variable.key] = select.value;
-        updatePrompt();
-      };
-      wrapper.append(select);
+  parts.forEach((part, index) => {
+    if (index % 2 === 0) {
+      promptBox.append(document.createTextNode(part));
+      return;
     }
 
-    fields.append(wrapper);
+    const variable = (item.variables || [])
+      .find(entry => entry.key === part);
+    if (!variable) return;
+
+    const token = document.createElement("span");
+    token.className = "custom-token";
+    token.contentEditable = "true";
+    token.spellcheck = false;
+    token.textContent = values[variable.key];
+    token.title = variable.label[lang];
+    token.setAttribute("aria-label", variable.label[lang]);
+    token.dataset.placeholder = variable.label[lang];
+
+    token.addEventListener("input", () => {
+      values[variable.key] = token.textContent;
+    });
+
+    token.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        token.blur();
+      }
+    });
+
+    token.addEventListener("paste", event => {
+      event.preventDefault();
+      const text = event.clipboardData.getData("text/plain");
+      document.execCommand("insertText", false, text);
+    });
+
+    promptBox.append(token);
   });
 
   layout.querySelector(".detail-actions").append(
