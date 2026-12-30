@@ -17,6 +17,14 @@
     content="Wasfha helps you find ready-made AI image prompts. Describe the image you want and copy its prompt."
   >
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="style.css">
 
 </head>
@@ -85,28 +93,30 @@
 
       </div>
 
+      <!-- Sticky Search -->
+
+      <div class="search">
+
+        <input
+          id="promptSearch"
+          type="search"
+          data-ph="search"
+          placeholder="صِف الصورة التي تريد صنعها..."
+          autocomplete="off"
+        >
+
+        <button
+          id="clearSearch"
+          type="button"
+          aria-label="Clear search"
+          hidden
+        >
+          ×
+        </button>
+
+      </div>
+
       <div class="search-tools">
-
-        <div class="search">
-
-          <input
-            id="promptSearch"
-            type="search"
-            data-ph="search"
-            placeholder="صِف الصورة التي تريد صنعها..."
-            autocomplete="off"
-          >
-
-          <button
-            id="clearSearch"
-            type="button"
-            aria-label="Clear search"
-            hidden
-          >
-            ×
-          </button>
-
-        </div>
 
         <p class="muted" data-t="hint">
           اكتب وصف الصورة التي تتخيلها، وسنعرض لك أقرب الأوصاف الجاهزة لها.
