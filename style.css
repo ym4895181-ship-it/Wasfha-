@@ -5,14 +5,15 @@
 }
 
 :root {
-  --bg: #0b0b14;
-  --card: #161625;
-  --card-2: #1e1e33;
-  --text: #ffffff;
-  --muted: #a7a7c2;
-  --accent: #7c5cff;
-  --accent-2: #00d4ff;
-  --border: #2a2a45;
+  --bg: #fff8f2;
+  --card: #ffffff;
+  --card-2: #fff0e5;
+  --text: #35251e;
+  --muted: #806e65;
+  --accent: #ed742f;
+  --accent-2: #c75b24;
+  --border: #f0dfd2;
+  --shadow: 0 10px 30px rgba(120, 70, 40, 0.08);
 }
 
 html {
@@ -65,8 +66,8 @@ button {
   align-items: center;
   gap: 24px;
   padding: 14px 5%;
-  background: rgba(11, 11, 20, 0.94);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 248, 242, 0.95);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -75,6 +76,7 @@ button {
   font-weight: 800;
   letter-spacing: -1px;
   line-height: 1.2;
+  color: var(--text);
 }
 
 .logo span,
@@ -92,10 +94,11 @@ button {
 .header nav a {
   color: var(--muted);
   font-weight: 700;
+  transition: color 0.2s;
 }
 
 .header nav a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 #languageToggle {
@@ -104,7 +107,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
-  color: var(--text);
+  color: var(--accent-2);
   font-weight: 800;
 }
 
@@ -144,10 +147,18 @@ button {
 .primary {
   display: inline-block;
   padding: 13px 30px;
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, #f58b45, #e96829);
   color: white;
   font-weight: 800;
+  box-shadow: 0 8px 22px rgba(237, 116, 47, 0.23);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(237, 116, 47, 0.3);
 }
 
 /* Sections */
@@ -159,6 +170,10 @@ button {
   max-width: 1200px;
   margin: auto;
   padding: 50px 5%;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
 }
 
 .section-title,
@@ -179,7 +194,7 @@ button {
 }
 
 .section-title strong {
-  color: var(--accent-2);
+  color: var(--accent);
   font-size: 28px;
 }
 
@@ -191,7 +206,7 @@ button {
   z-index: 90;
   padding: 12px 0;
   margin-bottom: 8px;
-  background: rgba(11, 11, 20, 0.94);
+  background: rgba(255, 248, 242, 0.96);
   backdrop-filter: blur(12px);
 }
 
@@ -204,15 +219,21 @@ button {
   background: var(--card);
   color: var(--text);
   font-size: 17px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 [dir="ltr"] .search input {
   padding: 16px 20px 16px 52px;
 }
 
+.search input::placeholder {
+  color: #9b877b;
+}
+
 .search input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(237, 116, 47, 0.12);
 }
 
 #clearSearch {
@@ -225,10 +246,12 @@ button {
   border: 0;
   border-radius: 50%;
   background: var(--card-2);
-  color: var(--text);
+  color: var(--accent-2);
   font-size: 22px;
   line-height: 1;
 }
+
+/* Filters */
 
 .search-tools {
   padding: 24px;
@@ -236,6 +259,7 @@ button {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 24px;
+  box-shadow: var(--shadow);
 }
 
 .search-tools h3 {
@@ -256,9 +280,14 @@ button {
   background: var(--bg);
   color: var(--muted);
   font-weight: 700;
+  transition: 0.2s;
 }
 
-.filters button:hover,
+.filters button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .filters button.active {
   border-color: var(--accent);
   background: var(--accent);
@@ -269,8 +298,12 @@ button {
   margin-inline-start: 7px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(237, 116, 47, 0.1);
   font-size: 13px;
+}
+
+.active .category-count {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 #resultsNumber {
@@ -297,19 +330,21 @@ button {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 22px;
-  transition: transform 0.25s, border-color 0.25s;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .prompt-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
+  box-shadow: 0 14px 32px rgba(120, 70, 40, 0.14);
 }
 
 .prompt-preview {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, #ffca9f, #f58b45);
 }
 
 .prompt-preview img {
@@ -325,8 +360,8 @@ button {
   top: 12px;
   padding: 3px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
-  color: white;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-2);
   font-size: 13px;
   font-weight: 700;
 }
@@ -337,7 +372,8 @@ button {
 
 .new-badge {
   inset-inline-end: 12px;
-  background: #ff3d71;
+  background: #ed742f;
+  color: white;
 }
 
 .prompt-card-info {
@@ -386,8 +422,9 @@ button {
 }
 
 .favorite.active {
-  color: #ff3d71;
-  border-color: #ff3d71;
+  color: #e34e68;
+  border-color: #e34e68;
+  background: #fff0f3;
 }
 
 .card-favorite {
@@ -421,6 +458,13 @@ button {
   text-align: center;
 }
 
+.request {
+  margin-top: 45px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+}
+
 .request p,
 .about p {
   max-width: 650px;
@@ -435,7 +479,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
-  color: var(--text);
+  color: var(--accent-2);
   font-weight: 800;
 }
 
@@ -451,6 +495,7 @@ button {
   border-radius: 26px;
   border: 1px solid var(--border);
   background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 .detail-info h1 {
@@ -474,7 +519,7 @@ button {
   font-size: 15px;
 }
 
-/* Prompt With Editable Parts */
+/* Editable Prompt */
 
 .prompt-box {
   direction: ltr;
@@ -494,9 +539,9 @@ button {
   min-width: 60px;
   padding: 1px 12px;
   margin: 2px 1px;
-  border: 1px dashed var(--accent-2);
+  border: 1px dashed var(--accent);
   border-radius: 999px;
-  background: rgba(0, 212, 255, 0.12);
+  background: #fff0e5;
   color: var(--accent-2);
   font-family: "Cairo", "Poppins", Arial, sans-serif;
   font-weight: 800;
@@ -507,13 +552,13 @@ button {
 }
 
 .custom-token:hover {
-  background: rgba(0, 212, 255, 0.22);
+  background: #ffe3cc;
 }
 
 .custom-token:focus {
   border-style: solid;
   border-color: var(--accent);
-  background: rgba(124, 92, 255, 0.22);
+  background: #ffe8d6;
   color: var(--text);
 }
 
@@ -542,7 +587,7 @@ button {
 
 .detail-actions .main-copy {
   border: 0;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, #f58b45, #e96829);
   color: white;
 }
 
@@ -574,6 +619,7 @@ button {
 }
 
 footer {
+  margin-top: 50px;
   padding: 34px 20px;
   text-align: center;
   color: var(--muted);
