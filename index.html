@@ -1,43 +1,22 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f2">
+  <meta name="description" content="Wasfha - مكتبة أوصاف الصور بالذكاء الاصطناعي.">
   <title>Wasfha</title>
 
-  <meta
-    name="description"
-    content="Wasfha helps you find ready-made AI image prompts. Describe the image you want and copy its prompt."
-  >
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
-
-  <!-- Header -->
-
   <header class="header">
-
-    <a href="#home" class="logo">
-      Wasf<span>ha</span>
-    </a>
+    <a href="#home" class="logo">Wasf<span>ha</span></a>
 
     <nav>
       <a href="#home" data-t="home">الرئيسية</a>
@@ -46,22 +25,11 @@
       <a href="#request" data-t="requestButton">اطلب وصفًا</a>
     </nav>
 
-    <button
-      id="languageToggle"
-      type="button"
-      aria-label="Switch to English"
-    >
-      EN
-    </button>
-
+    <button id="languageToggle" type="button" aria-label="Switch to English">EN</button>
   </header>
 
   <main id="homeView">
-
-    <!-- Hero -->
-
     <section class="hero" id="home">
-
       <small>AI IMAGE PROMPTS LIBRARY</small>
 
       <h1 data-t="hero">
@@ -72,31 +40,19 @@
         هل رأيت صورة مصنوعة بالذكاء الاصطناعي وتريد صنع صورة مثلها؟ خذ وصفها وانسخه مباشرة.
       </p>
 
-      <a href="#library" class="primary" data-t="explore">
-        استكشف المكتبة
-      </a>
-
+      <a href="#library" class="primary" data-t="explore">استكشف المكتبة</a>
     </section>
 
-    <!-- Prompts Library -->
-
     <section class="library" id="library">
-
       <div class="section-title">
-
         <h2 data-t="library">مكتبة الأوصاف</h2>
-
         <span>
           <strong id="promptsCount">00</strong>
           <span data-t="prompts">وصف</span>
         </span>
-
       </div>
 
-      <!-- Sticky Search -->
-
       <div class="search">
-
         <input
           id="promptSearch"
           type="search"
@@ -105,127 +61,76 @@
           autocomplete="off"
         >
 
-        <button
-          id="clearSearch"
-          type="button"
-          aria-label="Clear search"
-          hidden
-        >
-          ×
-        </button>
-
+        <button id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
       </div>
 
       <div class="search-tools">
-
         <p class="muted" data-t="hint">
           اكتب وصف الصورة التي تتخيلها، وسنعرض لك أقرب الأوصاف الجاهزة لها.
         </p>
 
         <h3 data-t="styles">أنواع الصور</h3>
-
         <div id="styleList" class="filters"></div>
 
         <h3 data-t="uses">تصفح حسب الاستخدام</h3>
-
         <div id="usageList" class="filters"></div>
-
       </div>
 
       <div class="results">
-
         <h2 id="resultsTitle">الكل</h2>
-
         <span id="resultsNumber">0</span>
-
       </div>
 
       <div id="promptsGrid" class="grid"></div>
 
       <div id="emptyState" class="empty" hidden>
-
-        <h3 data-t="empty">
-          أوصاف جديدة قادمة قريبًا!
-        </h3>
-
+        <h3 data-t="empty">أوصاف جديدة قادمة قريبًا!</h3>
       </div>
 
       <div id="noResults" class="empty" hidden>
-
-        <h3 id="noResultsText">
-          لم نعثر على وصف مناسب.
-        </h3>
-
-        <button
-          id="resetSearch"
-          type="button"
-          data-t="reset"
-        >
+        <h3 id="noResultsText">لم نعثر على وصف مناسب.</h3>
+        <button id="resetSearch" type="button" data-t="reset">
           عرض جميع الأوصاف
         </button>
-
       </div>
-
     </section>
 
-    <!-- Request a Prompt -->
-
     <section class="request" id="request">
-
-      <h2 data-t="requestTitle">
-        لا تجد الوصف الذي تبحث عنه؟
-      </h2>
+      <h2 data-t="requestTitle">لا تجد الوصف الذي تبحث عنه؟</h2>
 
       <p class="muted" data-t="requestText">
         صِف الصورة التي تريد صنعها، وسنحاول إضافة وصفها إلى المكتبة قريبًا.
       </p>
 
       <a
+        id="requestLink"
         class="primary"
         href="#request"
-        target="_blank"
-        rel="noopener"
         data-t="requestButton"
       >
         اطلب وصفًا
       </a>
-
     </section>
 
-    <!-- About -->
-
     <section class="about" id="about">
-
-      <h2>
-        About <span>Wasfha</span>
-      </h2>
+      <h2>About <span>Wasfha</span></h2>
 
       <p class="muted" data-t="aboutText">
         مكتبة أوصاف جاهزة تساعدك على صنع صور بالذكاء الاصطناعي دون أن تحتار فيما تكتبه.
       </p>
-
     </section>
-
   </main>
 
-  <!-- Independent Prompt Page -->
-
   <main id="detailView" class="detail" hidden>
-
     <button id="backButton" type="button" data-t="back">
-      ← العودة إلى المكتبة
+      العودة إلى المكتبة
     </button>
 
     <div id="detailContent"></div>
-
   </main>
 
-  <footer>
-    © 2026 Wasfha
-  </footer>
+  <footer>© 2026 Wasfha</footer>
 
   <script src="script.js"></script>
-
 </body>
-
 </html>
