@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,20 +16,58 @@
 </head>
 
 <body>
+
+  <input type="checkbox" id="sidebarToggle" class="sidebar-toggle">
+
   <header class="header">
+    <label for="sidebarToggle" class="menu-toggle" aria-label="Open categories">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
     <a href="#home" class="logo">Wasf<span>ha</span></a>
 
-    <nav>
+    <nav class="top-nav">
       <a href="#home" data-t="home">الرئيسية</a>
       <a href="#library" data-t="library">مكتبة الأوصاف</a>
       <a href="#about" data-t="about">عن الموقع</a>
-      <a href="#request" data-t="requestButton">اطلب وصفًا</a>
     </nav>
 
     <button id="languageToggle" type="button" aria-label="Switch to English">EN</button>
   </header>
 
-  <main id="homeView">
+  <label for="sidebarToggle" class="sidebar-backdrop"></label>
+
+  <aside class="sidebar">
+    <div class="sidebar-heading">
+      <a href="#home" class="sidebar-logo">Wasf<span>ha</span></a>
+
+      <label for="sidebarToggle" class="sidebar-close" aria-label="Close categories">
+        ×
+      </label>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="sidebar-section">
+        <h3 data-t="styles">أنواع الصور</h3>
+        <div id="styleList" class="filters sidebar-filters"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 data-t="uses">تصفح حسب الاستخدام</h3>
+        <div id="usageList" class="filters sidebar-filters"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>Wasfha</span>
+      <small>AI Prompts Library</small>
+    </div>
+  </aside>
+
+  <main id="homeView" class="site-main">
+
     <section class="hero" id="home">
       <small>AI IMAGE PROMPTS LIBRARY</small>
 
@@ -44,8 +83,10 @@
     </section>
 
     <section class="library" id="library">
+
       <div class="section-title">
         <h2 data-t="library">مكتبة الأوصاف</h2>
+
         <span>
           <strong id="promptsCount">00</strong>
           <span data-t="prompts">وصف</span>
@@ -68,12 +109,6 @@
         <p class="muted" data-t="hint">
           اكتب وصف الصورة التي تتخيلها، وسنعرض لك أقرب الأوصاف الجاهزة لها.
         </p>
-
-        <h3 data-t="styles">أنواع الصور</h3>
-        <div id="styleList" class="filters"></div>
-
-        <h3 data-t="uses">تصفح حسب الاستخدام</h3>
-        <div id="usageList" class="filters"></div>
       </div>
 
       <div class="results">
@@ -89,10 +124,12 @@
 
       <div id="noResults" class="empty" hidden>
         <h3 id="noResultsText">لم نعثر على وصف مناسب.</h3>
+
         <button id="resetSearch" type="button" data-t="reset">
           عرض جميع الأوصاف
         </button>
       </div>
+
     </section>
 
     <section class="request" id="request">
@@ -119,17 +156,20 @@
         مكتبة أوصاف جاهزة تساعدك على صنع صور بالذكاء الاصطناعي دون أن تحتار فيما تكتبه.
       </p>
     </section>
+
+    <footer class="site-footer">© 2026 Wasfha</footer>
+
   </main>
 
-  <main id="detailView" class="detail" hidden>
+  <main id="detailView" class="detail site-main" hidden>
     <button id="backButton" type="button" data-t="back">
       العودة إلى المكتبة
     </button>
 
     <div id="detailContent"></div>
-  </main>
 
-  <footer>© 2026 Wasfha</footer>
+    <footer class="site-footer">© 2026 Wasfha</footer>
+  </main>
 
   <script src="script.js"></script>
 </body>
