@@ -907,3 +907,12 @@ section[id] {
     gap: 10px;
   }
 }
+.detail.site-main {
+  margin-inline-start: var(--sidebar-width);
+}
+
+@media (max-width: 760px) {
+  .detail.site-main {
+    margin-inline-start: 0;
+  }
+}
